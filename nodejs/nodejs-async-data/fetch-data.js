@@ -1,30 +1,26 @@
-
 async function fetchData() {
     console.log('ユーザーデータの取得を開始します。');
 
     try {
         // fetch()メソッドでhttps://jsonplaceholder.typicode.com/usersにリクエストを送り、
         // ユーザーデータを取得する（await使用）
-        const responce = (await fetch('https://jsonplaceholder.typicode.com/users'));
+        const response = await fetch('https://jsonplaceholder.typicode.com/users');
 
         // 取得したユーザーデータをresponse.json()メソッドでJSON形式に変換する（await使用）
-        const users = await responce.json();
-
+        const users = await response.json();
 
         // 件数と各ユーザー名、終了メッセージを以下のようにコンソールログへ出力する
         // （件数はdata.length、ユーザー名はdata[i].nameで参照可能）
-        console.log('データの取得が完了しました。取得件数：' + users.length);
+        console.log('データ取得が完了しました。取得件数： ' + users.length);
         console.log('ユーザー一覧：');
         for (const user of users) {
             console.log(user.name);
         }
         console.log('ユーザーデータの取得が終了しました。');
 
-
     } catch (error) {
         console.error('エラー発生：', error);
     }
-
 }
 
 // 外部データを取得
