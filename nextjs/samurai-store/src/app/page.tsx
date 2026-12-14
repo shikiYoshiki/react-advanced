@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import ProductCard from "@/components/ProductCard";
 import { type ProductData } from "@/types/product";
 
@@ -28,8 +29,25 @@ export default function Home() {
       .catch((err) => console.error("商品データの取得に失敗しました。", err));
   }, []);
 
+  const searchParams = useSearchParams();
+  // URLのクエリパラメータに応じて、表示するメッセージを切り替える
+  const message = searchParams.get("registered")
+    ? "会員登録が完了しました。"
+    : searchParams.get("logged-in")
+      ? "ログインしました。"
+      : searchParams.get("logged-out")
+        ? "ログアウトしました。"
+        : null;
+
   return (
     <div className="min-h-screen font-[family-name:var(--font-geist-sans)]">
+      {/* 会員登録・ログイン・ログアウトの完了メッセージ */}
+      {message && (
+        <div className="bg-green-100 text-green-800 p-3 text-center shadow-md">
+          {message}
+        </div>
+      )}
+
       {/* メインビジュアル */}
       <section className="relative w-full h-[60vh] sm:h-[70vh] overflow-hidden">
         <Image
