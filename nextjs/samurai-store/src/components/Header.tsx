@@ -79,6 +79,12 @@ export default function Header() {
               className="w-6 h-6"
             />
           </Link>
+          {/* 動作確認用の仮のログアウト（18章でメニューに置き換える） */}
+          <form method="POST" action="/api/auth/logout">
+            <button type="submit" className="text-indigo-600 hover:underline">
+              ログアウト
+            </button>
+          </form>
         </div>
       </div>
     </header>
